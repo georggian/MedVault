@@ -162,7 +162,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const resetAuth = async (): Promise<void> => {
     try {
-      await SecureStore.deleteItemAsync('medvault_pin');
+      await secureStorage.deleteItemAsync('medvault_pin');
       await AsyncStorage.removeItem('medvault_biometric_enabled');
       setIsPinSet(false);
       setIsBiometricEnabled(false);
