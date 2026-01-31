@@ -24,16 +24,6 @@ export default function TimelineScreen() {
   const router = useRouter();
   const { t } = useLanguage();
   
-  const [exams, setExams] = useState<ExamRecord[]>([]);
-  const [filteredExams, setFilteredExams] = useState<ExamRecord[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [years, setYears] = useState<string[]>(['2025', '2024']);
-  const [selectedYear, setSelectedYear] = useState<string | null>(null);
-  const [showFilters, setShowFilters] = useState(false);
-
   // Initialize with mock data for immediate display
   const initialMockData: ExamRecord[] = [
     {
@@ -53,8 +43,16 @@ export default function TimelineScreen() {
       attachments: [],
     },
   ];
+  
   const [exams, setExams] = useState<ExamRecord[]>(initialMockData);
   const [filteredExams, setFilteredExams] = useState<ExamRecord[]>(initialMockData);
+  const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [years, setYears] = useState<string[]>(['2025', '2024']);
+  const [selectedYear, setSelectedYear] = useState<string | null>(null);
+  const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
     loadExams();
