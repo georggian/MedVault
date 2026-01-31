@@ -67,22 +67,28 @@ export default function TimelineScreen() {
     filterExams();
   }, [searchQuery, selectedCategory, selectedYear, exams]);
 
-  const filterExams = async () => {
-    try {
-      const filters: { category?: string; year?: number; search?: string } = {};
-      if (selectedCategory) filters.category = selectedCategory;
-      if (selectedYear) filters.year = parseInt(selectedYear);
-      if (searchQuery) filters.search = searchQuery;
-
-      if (Object.keys(filters).length > 0) {
-        const filtered = await api.getExams(filters);
-        setFilteredExams(filtered);
-      } else {
-        setFilteredExams(exams);
-      }
-    } catch (error) {
-      console.error('Error filtering exams:', error);
+  const filterExams = () => {
+    let filtered = [...exams];
+    
+    if (selectedCategory) {
+      filtered = filtered.filter(e => e.category === selectedCategory);
     }
+    
+    if (selectedYear) {
+      filtered = filtered.filter(e => e.exam_date?.startsWith(selectedYear));
+    }
+    
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      filtered = filtered.filter(e => 
+        e.title?.toLowerCase().includes(query) ||
+        e.doctor?.toLowerCase().includes(query) ||
+        e.diagnostic_center?.toLowerCase().includes(query) ||
+        e.notes?.toLowerCase().includes(query)
+      );
+    }
+    
+    setFilteredExams(filtered);
   };
 
   const clearFilters = () => {
