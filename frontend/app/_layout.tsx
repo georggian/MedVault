@@ -18,7 +18,6 @@ export default function RootLayout() {
               <Stack.Screen name="index" />
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="exam/[id]" options={{ presentation: 'card' }} />
-              <Stack.Screen name="exam/add" options={{ presentation: 'modal' }} />
               <Stack.Screen name="camera" options={{ presentation: 'fullScreenModal' }} />
             </Stack>
           </AuthProvider>
