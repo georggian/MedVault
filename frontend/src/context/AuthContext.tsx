@@ -88,7 +88,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const setPin = async (pin: string): Promise<boolean> => {
     try {
-      await SecureStore.setItemAsync('medvault_pin', pin);
+      await secureStorage.setItemAsync('medvault_pin', pin);
       setIsPinSet(true);
       setIsAuthenticated(true);
       await AsyncStorage.setItem('medvault_has_launched', 'true');
@@ -102,7 +102,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const verifyPin = async (pin: string): Promise<boolean> => {
     try {
-      const storedPin = await SecureStore.getItemAsync('medvault_pin');
+      const storedPin = await secureStorage.getItemAsync('medvault_pin');
       if (storedPin === pin) {
         setIsAuthenticated(true);
         return true;
