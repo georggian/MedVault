@@ -68,7 +68,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setIsFirstLaunch(hasLaunched !== 'true');
 
       // Check if PIN is set
-      const pin = await SecureStore.getItemAsync('medvault_pin');
+      const pin = await secureStorage.getItemAsync('medvault_pin');
       setIsPinSet(!!pin);
 
       // Check biometric preference
