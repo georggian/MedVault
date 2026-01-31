@@ -26,7 +26,7 @@ export default function TimelineScreen() {
   
   const [exams, setExams] = useState<ExamRecord[]>([]);
   const [filteredExams, setFilteredExams] = useState<ExamRecord[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
