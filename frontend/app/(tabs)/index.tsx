@@ -277,22 +277,21 @@ export default function TimelineScreen() {
           <ActivityIndicator size="large" color={colors.primary} />
         </View>
       ) : (
-        <View style={styles.listContainer}>
-          <FlashList
-            data={filteredExams}
-            renderItem={renderExamCard}
-            estimatedItemSize={100}
-            ListEmptyComponent={renderEmpty}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={handleRefresh}
-                tintColor={colors.primary}
-              />
-            }
-            contentContainerStyle={styles.listContent}
-          />
-        </View>
+        <FlatList
+          data={filteredExams}
+          renderItem={renderExamCard}
+          keyExtractor={(item) => item.id || ''}
+          ListEmptyComponent={renderEmpty}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={handleRefresh}
+              tintColor={colors.primary}
+            />
+          }
+          contentContainerStyle={styles.listContent}
+          style={styles.listContainer}
+        />
       )}
     </SafeAreaView>
   );
