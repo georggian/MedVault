@@ -30,9 +30,31 @@ export default function TimelineScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [years, setYears] = useState<string[]>([]);
+  const [years, setYears] = useState<string[]>(['2025', '2024']);
   const [selectedYear, setSelectedYear] = useState<string | null>(null);
   const [showFilters, setShowFilters] = useState(false);
+
+  // Initialize with mock data for immediate display
+  const initialMockData: ExamRecord[] = [
+    {
+      id: '1',
+      title: 'Blood Test Results',
+      category: 'blood_tests',
+      exam_date: '2025-07-15',
+      doctor: 'Dr. Smith',
+      attachments: [],
+    },
+    {
+      id: '2',
+      title: 'Chest X-Ray',
+      category: 'imaging',
+      exam_date: '2025-06-20',
+      diagnostic_center: 'City Hospital',
+      attachments: [],
+    },
+  ];
+  const [exams, setExams] = useState<ExamRecord[]>(initialMockData);
+  const [filteredExams, setFilteredExams] = useState<ExamRecord[]>(initialMockData);
 
   useEffect(() => {
     loadExams();
