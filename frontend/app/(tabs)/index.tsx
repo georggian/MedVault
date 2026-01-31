@@ -34,11 +34,9 @@ export default function TimelineScreen() {
   const [selectedYear, setSelectedYear] = useState<string | null>(null);
   const [showFilters, setShowFilters] = useState(false);
 
-  useFocusEffect(
-    useCallback(() => {
-      loadExams();
-    }, [])
-  );
+  useEffect(() => {
+    loadExams();
+  }, []);
 
   const loadExams = async () => {
     try {
