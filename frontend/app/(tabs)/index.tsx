@@ -41,29 +41,13 @@ export default function TimelineScreen() {
   const loadExams = async () => {
     try {
       setLoading(true);
-      console.log('Loading exams from API...');
+      const examData = await api.getExams();
+      setExams(examData || []);
+      setFilteredExams(examData || []);
       
-      // Add timeout for fetch
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000);
-      
-      try {
-        const examData = await api.getExams();
-        clearTimeout(timeoutId);
-        console.log('Exams loaded:', examData?.length);
-        setExams(examData || []);
-        setFilteredExams(examData || []);
-        
-        // Load years separately to avoid blocking
-        api.getExamYears().then(yearData => {
-          setYears(yearData || []);
-        }).catch(e => console.error('Error loading years:', e));
-      } catch (fetchError) {
-        clearTimeout(timeoutId);
-        console.error('Fetch error:', fetchError);
-        setExams([]);
-        setFilteredExams([]);
-      }
+      // Load years separately
+      const yearData = await api.getExamYears();
+      setYears(yearData || []);
     } catch (error) {
       console.error('Error loading exams:', error);
       setExams([]);
