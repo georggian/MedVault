@@ -41,15 +41,20 @@ export default function TimelineScreen() {
   const loadExams = async () => {
     try {
       setLoading(true);
-      const [examData, yearData] = await Promise.all([
-        api.getExams(),
-        api.getExamYears(),
-      ]);
-      setExams(examData);
-      setFilteredExams(examData);
-      setYears(yearData);
+      console.log('Loading exams...');
+      const examData = await api.getExams();
+      console.log('Exams loaded:', examData?.length);
+      setExams(examData || []);
+      setFilteredExams(examData || []);
+      
+      // Load years separately to avoid blocking
+      api.getExamYears().then(yearData => {
+        setYears(yearData || []);
+      }).catch(e => console.error('Error loading years:', e));
     } catch (error) {
       console.error('Error loading exams:', error);
+      setExams([]);
+      setFilteredExams([]);
     } finally {
       setLoading(false);
     }
