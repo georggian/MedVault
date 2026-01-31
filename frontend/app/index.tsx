@@ -25,15 +25,9 @@ export default function IndexScreen() {
   const [pin, setLocalPin] = useState('');
   const [confirmPinValue, setConfirmPinValue] = useState('');
   const [error, setError] = useState('');
-  const [fadeAnim] = useState(new Animated.Value(0));
+  const [fadeAnim] = useState(new Animated.Value(1));
 
   useEffect(() => {
-    Animated.timing(fadeAnim, {
-      toValue: 1,
-      duration: 800,
-      useNativeDriver: true,
-    }).start();
-
     // Determine initial mode
     if (isAuthenticated) {
       router.replace('/(tabs)');
