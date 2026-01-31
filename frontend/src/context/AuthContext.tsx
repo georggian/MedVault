@@ -171,10 +171,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
-  if (isLoading) {
-    return null;
-  }
-
   return (
     <AuthContext.Provider
       value={{
