@@ -1,14 +1,4 @@
-import { Platform } from 'react-native';
-
-const getApiBase = () => {
-  // On web, use relative URL to leverage the proxy
-  if (Platform.OS === 'web' && typeof window !== 'undefined') {
-    return '';
-  }
-  return process.env.EXPO_PUBLIC_BACKEND_URL || '';
-};
-
-const API_BASE = getApiBase();
+const API_BASE = process.env.EXPO_PUBLIC_BACKEND_URL || '';
 
 interface Attachment {
   id?: string;
